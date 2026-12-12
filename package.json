@@ -1,0 +1,12 @@
+{
+  "name": "calculadora-js",
+  "version": "1.0.0",
+  "description": "Calculadora em HTML, CSS e JavaScript puro, com tema escuro inspirado no iOS.",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
