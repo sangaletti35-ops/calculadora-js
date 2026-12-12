@@ -62,21 +62,28 @@ Uma calculadora simples e funcional, construída com **HTML, CSS e JavaScript pu
 
 ## 🚀 Como executar
 
-1. Clone este repositório:
-   ```bash
-   git clone https://github.com/sangaletti35-ops/calculadora-js.git
-   ```
-2. Abra o arquivo `index.html` diretamente no navegador, ou use a extensão **Live Server** do VS Code para uma melhor experiência de desenvolvimento.
+## Como usar
 
-## 🧪 Testes
+A calculadora está publicada e não precisa de instalação:
 
-Com o [Node.js](https://nodejs.org/) 22 ou mais novo, na pasta do projeto:
+**🔗 [calculadora-sangaletti.vercel.app](https://calculadora-sangaletti.vercel.app)**
+
+### Rodando localmente
+
+```bash
+git clone https://github.com/sangaletti35-ops/calculadora-js.git
+cd calculadora-js
+```
+
+Depois é só abrir o `index.html` no navegador. Não há etapa de build nem dependências para instalar.
+
+### Rodando os testes
+
+Os testes usam o executor nativo do Node, sem bibliotecas externas. É necessário **Node 22 ou superior**:
 
 ```bash
 npm test
 ```
-
-São 52 testes, sem nenhuma dependência para instalar: contas e precedência, porcentagem, regras de digitação, continuar a partir do resultado, limites e se cada botão da página aponta para uma tecla que as regras conhecem.
 
 ### 🐞 Bugs corrigidos
 
