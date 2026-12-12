@@ -5,6 +5,10 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 [![testes](https://github.com/sangaletti35-ops/calculadora-js/actions/workflows/testes.yml/badge.svg)](https://github.com/sangaletti35-ops/calculadora-js/actions/workflows/testes.yml)
 
+[![Ver online](https://img.shields.io/badge/ver_online-calculadora--sangaletti.vercel.app-black?style=flat&logo=vercel)](https://calculadora-sangaletti.vercel.app)
+
+### 🔗 [Abrir a calculadora](https://calculadora-sangaletti.vercel.app)
+
 Uma calculadora simples e funcional, construída com **HTML, CSS e JavaScript puro (vanilla)**, com visual inspirado no tema escuro do iOS. Este foi meu primeiro projeto de calculadora, desenvolvido como exercício prático de lógica de programação e manipulação do DOM.
 
 ## 📸 Demonstração
