@@ -7,41 +7,48 @@
         <!-- Título exibido na aba do navegador -->
         <title>Calculadora Code Start</title>
         <!-- Folha de estilos externa (CSS) -->
-        <link rel="stylesheet" href="styless.css">
+        <link rel="stylesheet" href="styles.css">
     </head>
-     <!-- Body: container principal da calculadora -->
+    <!-- Body: container principal da calculadora -->
     <body>
-       <!-- Classe calculator para o cálculo -->
-        <div class="calculator"> 
-         <!-- Classe Display para exibir os números e o resultado dos cálculos -->
-        <div class="display" id="display"></div>
-        <!-- Classe painel de Botões: Grade com números e operações -->
+        <!-- Classe calculator para o cálculo -->
+        <main class="calculator">
+            <!-- Display: a conta anterior em cima e o número atual embaixo -->
+            <div class="display">
+                <div class="display-conta" id="conta"></div>
+                <!-- aria-live: leitores de tela anunciam o que muda no visor -->
+                <div class="display-valor" id="display" aria-live="polite">0</div>
+            </div>
+            <!-- Painel de botões: o data-tecla diz qual tecla cada botão representa -->
             <div class="buttons">
                 <!-- Linha 1: Funções especiais e divisão -->
-                <button class="button light-gray"onclick= "cleanDisplay()">c</button>
-                <button class="button light-gray"onclick="oppendOperator ('%')">%</button>
-                <button class="button light-gray" onclick="oppendOperator ('.')">.</button>
-                <button class="button orange"onclick="oppendOperator ('/')">/</button>
-                 <!-- Linha 2: Números 7-9 e multiplicação -->
-                <button class="button dark-gray"onclick="appendNumber ('7')">7</button>
-                <button class="button dark-gray"onclick="appendNumber ('8')">8</button>
-                <button class="button dark-gray"onclick="appendNumber ('9')">9</button>
-                <button class="button orange"onclick="oppendOperator ('*')">*</button>
+                <button type="button" class="button light-gray" data-tecla="limpar" aria-label="Limpar">C</button>
+                <button type="button" class="button light-gray" data-tecla="%" aria-label="Porcentagem">%</button>
+                <button type="button" class="button light-gray" data-tecla="." aria-label="Vírgula">,</button>
+                <button type="button" class="button orange" data-tecla="/" aria-label="Dividir">÷</button>
+                <!-- Linha 2: Números 7-9 e multiplicação -->
+                <button type="button" class="button dark-gray" data-tecla="7">7</button>
+                <button type="button" class="button dark-gray" data-tecla="8">8</button>
+                <button type="button" class="button dark-gray" data-tecla="9">9</button>
+                <button type="button" class="button orange" data-tecla="*" aria-label="Multiplicar">×</button>
                 <!-- Linha 3: Números 4-6 e subtração -->
-                <button class="button dark-gray"onclick="appendNumber ('4')">4</button>
-                <button class="button dark-gray"onclick="appendNumber ('5')">5</button>
-                <button class="button dark-gray"onclick="appendNumber ('6')">6</button>
-                <button class="button orange"onclick="oppendOperator ('-')">-</button>
-                 <!-- Linha 4: Números 1-3 e adição -->
-                <button class="button dark-gray"onclick="appendNumber ('1')">1</button>
-                <button class="button dark-gray"onclick="appendNumber ('2')">2</button>
-                <button class="button dark-gray"onclick="appendNumber ('3')">3</button>
-                <button class="button orange"onclick="oppendOperator ('+')">+</button>
-                <!-- Linha 5: Zero e igual -->
-                <button class="button dark-gray wide "onclick="appendNumber ('0')">0</button>
-                <button class="button orange" onclick="calculate ()">=</button>
+                <button type="button" class="button dark-gray" data-tecla="4">4</button>
+                <button type="button" class="button dark-gray" data-tecla="5">5</button>
+                <button type="button" class="button dark-gray" data-tecla="6">6</button>
+                <button type="button" class="button orange" data-tecla="-" aria-label="Subtrair">−</button>
+                <!-- Linha 4: Números 1-3 e adição -->
+                <button type="button" class="button dark-gray" data-tecla="1">1</button>
+                <button type="button" class="button dark-gray" data-tecla="2">2</button>
+                <button type="button" class="button dark-gray" data-tecla="3">3</button>
+                <button type="button" class="button orange" data-tecla="+" aria-label="Somar">+</button>
+                <!-- Linha 5: Zero, apagar e igual -->
+                <button type="button" class="button dark-gray wide" data-tecla="0">0</button>
+                <button type="button" class="button light-gray" data-tecla="apagar" aria-label="Apagar">⌫</button>
+                <button type="button" class="button orange" data-tecla="=" aria-label="Igual">=</button>
             </div>
-        </div>
+        </main>
+        <!-- Primeiro as regras (calculadora.js), depois a ligação com a página -->
+        <script src="calculadora.js"></script>
         <script src="script.js"></script>
     </body>
 </html>

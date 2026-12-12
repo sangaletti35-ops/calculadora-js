@@ -1,11 +1,18 @@
 /* Reset global e centralização da calculadora na tela */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     background-color: black;
     margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 /* Container principal da estrutura da calculadora */
@@ -15,20 +22,39 @@ body {
     border-radius: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
     text-align: center;
-    width: 320px;
+    /* nunca mais larga que a tela do celular */
+    width: min(100%, 320px);
 }
 
 /* Visor onde são exibidos os valores e resultados */
 .display {
     background-color: #222;
     color: white;
-    font-size: 20px;
     padding: 10px;
     border-radius: 10px;
     margin-bottom: 20px;
-    min-height: 50px;
+    min-height: 80px;
     text-align: right;
+    /* números longos quebram a linha em vez de vazar do visor */
+    overflow-wrap: anywhere;
+}
 
+/* Linha de cima: a conta que gerou o resultado */
+.display-conta {
+    min-height: 1.2em;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Linha de baixo: o número digitado ou o resultado */
+.display-valor {
+    font-size: 28px;
+}
+
+.display-valor.display-erro {
+    font-size: 20px;
+    /* divide a mensagem em linhas de tamanho parecido */
+    text-wrap: balance;
 }
 
 /* Painel dos botões em formato de grade (4 colunas iguais) */
@@ -43,9 +69,23 @@ body {
 .button {
     border: none;
     border-radius: 50%;
-    padding: 20px;
+    /* altura igual à largura: com o padding de antes os botões ficavam ovais */
+    aspect-ratio: 1;
+    padding: 0;
     font-size: 1.5rem;
     cursor: pointer;
+}
+
+/* Contorno visível para quem navega com o Tab */
+.button:focus-visible {
+    outline: 3px solid #5dade2;
+    outline-offset: 2px;
+}
+
+/* Retorno visual ao clicar ou ao usar o teclado */
+.button:active,
+.button.pressionado {
+    filter: brightness(1.35);
 }
 
 /* Esquemas de cores das teclas (Tema iOS) */
@@ -68,5 +108,6 @@ body {
 /* Modificador para botão largo (ocupa 2 colunas da grade) */
 .button.wide {
     grid-column: span 2;
+    aspect-ratio: auto;
     border-radius: 50px;
 }
