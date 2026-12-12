@@ -1,49 +1,69 @@
-// Referências a elementos do DOM e variáveis de estado global
-let display = document.getElementById("display");
-let currentInput = ""
-let currentOperator = ""
+// Liga a página às regras do calculadora.js: botões, teclado e visor.
+(() => {
+    "use strict";
 
-/**
- * Adiciona um número ou ponto ao texto atual e atualiza a tela.
- */
-function appendNumber (value) {
-    currentInput += value
-    display.textContent = currentInput;
-}
+    // Referências a elementos do DOM e o estado atual da calculadora
+    const visorConta = document.getElementById("conta");
+    const visorValor = document.getElementById("display");
+    const botoes = document.querySelector(".buttons");
+    let estado = Calculadora.ESTADO_INICIAL;
 
-/**
- * Adiciona um operador matemático à expressão.
- * Impede a inserção de operadores caso o visor esteja vazio.
- */
-function oppendOperator (operator) {
-    if (currentInput === "" && operator !== ".") return 
-    currentInput += operator;
-    display.textContent = currentInput;
-}
-
-/**
- * Avalia e calcula a expressão matemática informada.
- * Trata exceções de sintaxe e limita casas decimais para números fracionários.
- */
-function calculate () {
-    try {
-        let result = eval(currentInput)
-        if (!Number.isInteger(result)){
-            result = result.toFixed(2)
-        }
-        currentInput = result;
-        display.textContent = currentInput;
-    } catch (error) {
-        display.textContent = "erro";
-        currentInput = "";
+    /**
+     * Passa a tecla para as regras e mostra o novo estado no visor.
+     */
+    function apertar(tecla) {
+        estado = Calculadora.pressionar(estado, tecla);
+        const tela = Calculadora.textoDaTela(estado);
+        visorConta.textContent = tela.conta;
+        visorValor.textContent = tela.valor;
+        // mensagens de erro usam uma letra menor para caber no visor
+        visorValor.classList.toggle("display-erro", estado.erro !== null);
     }
-}
 
-/**
- * Reinicia o estado do cálculo e limpa o visor da calculadora.
- */
-function cleanDisplay(){
-  currentInput = "";
-  display.textContent = currentInput;  
-}
+    // Um único ouvinte para todos os botões: cada botão diz no data-tecla
+    // qual tecla representa (no lugar dos onclick espalhados pelo HTML)
+    botoes.addEventListener("click", (evento) => {
+        const botao = evento.target.closest("button[data-tecla]");
+        if (botao) {
+            apertar(botao.dataset.tecla);
+        }
+    });
 
+    // Teclado do computador (inclusive o numérico)
+    const TECLADO = {
+        Enter: "=", "=": "=",
+        Backspace: "apagar",
+        Escape: "limpar", Delete: "limpar",
+        ",": ".", ".": ".",
+        "+": "+", "-": "-", "*": "*", x: "*", X: "*", "/": "/", "%": "%",
+    };
+    for (const algarismo of "0123456789") {
+        TECLADO[algarismo] = algarismo;
+    }
+
+    document.addEventListener("keydown", (evento) => {
+        // deixa atalhos como Ctrl+R e Ctrl+C com o navegador
+        if (evento.ctrlKey || evento.metaKey || evento.altKey) {
+            return;
+        }
+        const tecla = TECLADO[evento.key];
+        if (tecla === undefined) {
+            return;
+        }
+        // sem isso, o Enter também "clicaria" no botão que estiver em foco
+        evento.preventDefault();
+        apertar(tecla);
+        destacarBotao(tecla);
+    });
+
+    /**
+     * Acende por um instante o botão da tecla usada no teclado.
+     */
+    function destacarBotao(tecla) {
+        const botao = botoes.querySelector(`[data-tecla="${tecla}"]`);
+        if (botao) {
+            botao.classList.add("pressionado");
+            setTimeout(() => botao.classList.remove("pressionado"), 120);
+        }
+    }
+})();
